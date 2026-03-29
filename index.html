@@ -16,12 +16,27 @@
       --border-focus: rgba(255,255,255,0.6);
       --text: #f0f0f0;
       --muted: rgba(240,240,240,0.35);
+      --placeholder: rgba(240,240,240,0.2);
       --accent: #ffffff;
       --btn-bg: #ffffff;
       --btn-text: #0a0a0a;
       --error: #ff4444;
       --serif: 'Cormorant Garamond', Georgia, serif;
       --sans: 'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    body.light-mode {
+      --bg: #f7f7f7;
+      --surface: #ffffff;
+      --border: rgba(0,0,0,0.12);
+      --border-focus: rgba(0,0,0,0.35);
+      --text: #111111;
+      --muted: rgba(34,34,34,0.4);
+      --placeholder: rgba(0,0,0,0.28);
+      --accent: #111111;
+      --btn-bg: #111111;
+      --btn-text: #ffffff;
+      --error: #d93025;
     }
 
     html { font-size: 16px; -webkit-font-smoothing: antialiased; }
@@ -52,6 +67,12 @@
       z-index: 0;
     }
 
+    body.light-mode::before {
+      background-image:
+        linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+    }
+
     /* Glow orb */
     body::after {
       content: '';
@@ -64,6 +85,10 @@
       background: radial-gradient(ellipse, rgba(255,255,255,0.04) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
+    }
+
+    body.light-mode::after {
+      background: radial-gradient(ellipse, rgba(0,0,0,0.04) 0%, transparent 70%);
     }
 
     .wrapper {
@@ -108,6 +133,40 @@
       margin: 0 auto 18px;
       font-family: var(--sans);
       line-height: 1.05;
+    }
+
+    .theme-switch {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    body.light-mode .theme-toggle {
+      border-color: rgba(0,0,0,0.16);
+      color: var(--text);
+    }
+
+    body.light-mode .theme-toggle:hover {
+      background: rgba(0,0,0,0.08);
     }
     .logo-main {
       font-size: 1.1rem;
@@ -211,7 +270,7 @@
     }
 
     .field:focus-within label {
-      color: rgba(240,240,240,0.7);
+      color: var(--text);
     }
 
     .field input,
@@ -233,7 +292,7 @@
 
     .field input::placeholder,
     .field textarea::placeholder {
-      color: rgba(240,240,240,0.2);
+      color: var(--placeholder);
     }
 
     .field textarea {
@@ -247,7 +306,7 @@
       font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(240,240,240,0.2);
+      color: var(--muted);
     }
 
     .field .error-msg {
@@ -270,101 +329,6 @@
       border-color: rgba(255,68,68,0.5);
     }
 
-    /* Signature */
-    .sig-section {
-      padding: 36px 0;
-      border-bottom: 1px solid var(--border);
-      opacity: 0;
-      animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
-    }
-
-    .sig-label {
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .sig-hint {
-      font-size: 12px;
-      color: rgba(240,240,240,0.2);
-      margin-bottom: 20px;
-      letter-spacing: 0.02em;
-    }
-
-    .sig-wrap {
-      position: relative;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      overflow: hidden;
-      transition: border-color 0.3s ease;
-    }
-
-    .sig-wrap:hover {
-      border-color: rgba(255,255,255,0.25);
-    }
-
-    .sig-wrap.active {
-      border-color: var(--border-focus);
-    }
-
-    .sig-wrap.has-error {
-      border-color: rgba(255,68,68,0.5);
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 160px;
-      cursor: crosshair;
-      touch-action: none;
-    }
-
-    .sig-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .sig-footer span {
-      font-size: 11px;
-      color: rgba(240,240,240,0.2);
-      letter-spacing: 0.06em;
-    }
-
-    .btn-clear {
-      background: none;
-      border: none;
-      font-family: var(--sans);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 4px 0;
-      transition: color 0.2s ease;
-    }
-
-    .btn-clear:hover { color: var(--text); }
-
-    .sig-error {
-      font-size: 11px;
-      color: var(--error);
-      margin-top: 10px;
-      letter-spacing: 0.04em;
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: all 0.25s ease;
-    }
-
-    .sig-wrap.has-error + .sig-error {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Submit area */
     .submit-area {
       padding-top: 52px;
@@ -378,7 +342,7 @@
 
     .disclaimer {
       font-size: 11px;
-      color: rgba(240,240,240,0.22);
+      color: var(--muted);
       line-height: 1.7;
       letter-spacing: 0.02em;
       max-width: 440px;
@@ -478,9 +442,13 @@
     .success-icon svg {
       width: 18px;
       height: 18px;
-      stroke: white;
+      stroke: var(--btn-text);
       stroke-width: 1.5;
       fill: none;
+    }
+
+    body.light-mode .success-icon {
+      border-color: rgba(0,0,0,0.18);
     }
 
     .success-title {
@@ -518,7 +486,7 @@
       margin-top: 80px;
       text-align: center;
       font-size: 11px;
-      color: rgba(240,240,240,0.15);
+      color: var(--muted);
       letter-spacing: 0.1em;
       text-transform: uppercase;
       opacity: 0;
@@ -547,6 +515,9 @@
 
   <!-- Header -->
   <div class="header">
+    <div class="theme-switch">
+      <button type="button" id="themeToggle" class="theme-toggle">Light mode</button>
+    </div>
     <div class="logo-text">
       <span class="logo-main">TESLA <span class="logo-em">EM</span></span>
       <span class="logo-sub">Empowerment</span>
@@ -559,8 +530,7 @@
   <div class="divider"></div>
 
   <!-- Form -->
-  <form id="investForm" action="https://formspree.io/f/xqegppyz" method="POST" novalidate>
-    <input type="hidden" name="signature" id="signatureInput">
+  <form id="investForm" action="https://formspree.io/f/xqegppyz" method="POST" enctype="multipart/form-data" novalidate>
 
     <div class="field-group">
       <div class="field" id="field-name">
@@ -602,18 +572,11 @@
       </div>
     </div>
 
-    <!-- Signature -->
-    <div class="sig-section">
-      <div class="sig-label">Signature</div>
-      <div class="sig-hint">Sign below using your mouse or touch input</div>
-      <div class="sig-wrap" id="sigWrap">
-        <canvas id="sigCanvas"></canvas>
-        <div class="sig-footer">
-          <span>Draw your signature above</span>
-          <button type="button" class="btn-clear" id="clearBtn">Clear</button>
-        </div>
+    <div class="field-group">
+      <div class="field" id="field-job">
+        <label for="jobDescription">Job Description</label>
+        <textarea id="jobDescription" name="jobDescription" placeholder="Describe the job role or position…" rows="4"></textarea>
       </div>
-      <div class="sig-error" id="sigError">A signature is required to submit.</div>
     </div>
 
     <!-- Submit -->
@@ -631,77 +594,22 @@
 </div>
 
 <script>
-  // ─── Signature Pad ──────────────────────────────────────────────────────────
-  const canvas  = document.getElementById('sigCanvas');
-  const sigWrap = document.getElementById('sigWrap');
-  const sigErr  = document.getElementById('sigError');
-  const ctx     = canvas.getContext('2d');
-  let drawing   = false;
-  let hasSig    = false;
+  const themeToggle = document.getElementById('themeToggle');
 
-  function resizeCanvas() {
-    const dpr  = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width  = rect.width  * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    ctx.strokeStyle = '#f0f0f0';
-    ctx.lineWidth   = 1.6;
-    ctx.lineCap     = 'round';
-    ctx.lineJoin    = 'round';
+  const setTheme = (isLight) => {
+    document.body.classList.toggle('light-mode', isLight);
+    themeToggle.textContent = isLight ? 'Dark mode' : 'Light mode';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  };
+
+  const storedTheme = localStorage.getItem('theme');
+  if (storedTheme === 'light') {
+    setTheme(true);
   }
 
-  function getPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const src  = e.touches ? e.touches[0] : e;
-    return { x: src.clientX - rect.left, y: src.clientY - rect.top };
-  }
-
-  function startDraw(e) {
-    e.preventDefault();
-    drawing = true;
-    sigWrap.classList.add('active');
-    const p = getPos(e);
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-  }
-
-  function draw(e) {
-    if (!drawing) return;
-    e.preventDefault();
-    const p = getPos(e);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-    hasSig = true;
-    sigWrap.classList.remove('has-error');
-  }
-
-  function endDraw() {
-    drawing = false;
-    sigWrap.classList.remove('active');
-  }
-
-  canvas.addEventListener('mousedown',  startDraw);
-  canvas.addEventListener('mousemove',  draw);
-  canvas.addEventListener('mouseup',    endDraw);
-  canvas.addEventListener('mouseleave', endDraw);
-  canvas.addEventListener('touchstart', startDraw, { passive: false });
-  canvas.addEventListener('touchmove',  draw,      { passive: false });
-  canvas.addEventListener('touchend',   endDraw);
-
-  document.getElementById('clearBtn').addEventListener('click', () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    hasSig = false;
-    sigWrap.classList.remove('has-error');
+  themeToggle.addEventListener('click', () => {
+    setTheme(!document.body.classList.contains('light-mode'));
   });
-
-  window.addEventListener('resize', () => {
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    resizeCanvas();
-    ctx.putImageData(imgData, 0, 0);
-  });
-
-  resizeCanvas();
 
   // ─── Validation ─────────────────────────────────────────────────────────────
   function setError(fieldId, show) {
@@ -729,24 +637,10 @@
 
     if (!name || !isValidEmail(email) || !contact || !reason) valid = false;
 
-    if (!hasSig) {
-      sigWrap.classList.add('has-error');
-      sigErr.style.opacity = '1';
-      sigErr.style.transform = 'translateY(0)';
-      valid = false;
-    } else {
-      sigWrap.classList.remove('has-error');
-      sigErr.style.opacity = '0';
-      sigErr.style.transform = 'translateY(-4px)';
-    }
-
     if (!valid) {
       e.preventDefault();
       return;
     }
-
-    // Convert the signature canvas to a base64 image and store it in the hidden input
-    document.getElementById('signatureInput').value = canvas.toDataURL('image/png');
 
     // Let the form submit normally to Formspree
     alert('Application submitted successfully');
